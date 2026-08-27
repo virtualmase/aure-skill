@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "AURE Skill",
+  "description": "Open, source-bounded skill for public AI-claim research, evidence review, correction handling, and accountable next actions.",
+  "skills": [
+    {
+      "id": "aure-claim-research",
+      "title": "AURE Claim Research",
+      "path": "skill/SKILL.md",
+      "summary": "Turn a public AI-related claim into a source-bounded, reviewable evidence record without conflating evidence, certification, or authorization."
+    }
+  ]
+}
