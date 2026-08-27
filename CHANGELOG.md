@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 — 2026-08-27
+
+This release adds a practical manual-accessibility testing layer to the AURE Skill.
+
+| Added or changed | Purpose |
+|---|---|
+| Manual accessibility testing guide | Provides a bounded procedure for keyboard-only use, screen-reader review, visual contrast and reflow checks, motion/timing, forms/error recovery, and AI claim/source/limitation/correction journeys. |
+| Manual test record template | Preserves route, environment, scope, task results, findings, re-test, accountable owner, pause condition, and release boundary. |
+| Second custom landing-page UX claim review | Records visible ARM landing-page observations and leaves contact-path task success and accessibility unassessable without a manual test. |
+| Repository validation expansion | Requires the guide, test record, change record, and third validated claim-review example. |
+| `AURE-CHG-2026-0003` | Documents the changed surface, source basis, narrow validation result, monitor, pause condition, and rollback path. |
+
+This release does **not** certify WCAG 2.2 conformance, evaluate a complete user journey, test a real contact submission, inspect protected systems, prove usability or conversion, or authorize an ARM landing-page change. The guide creates a disciplined review method; a named human owner remains responsible for release decisions.
+
 ## 0.2.0 — 2026-08-27
 
 This release adds bounded automated accessibility issue-finding to the public AURE Skill workflow.

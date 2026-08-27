@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "review_id": "AURE-REV-2026-0003",
+  "property": "Autonomous Resource Management public landing page",
+  "scope": "public_claim_review",
+  "reviewed_at": "2026-08-27",
+  "reviewer_role": "AURE maintainer role; public-surface review only",
+  "sources": [
+    {
+      "id": "AURE-EVD-2026-0006",
+      "locator": "https://www.autonomousresourcemanagement.xyz/",
+      "publisher": "Autonomous Resource Management",
+      "source_type": "public landing page",
+      "accessed_on": "2026-08-27",
+      "evidence_tier": "direct_observation",
+      "classification": "public",
+      "observation": "The landing page presents the visible call to action 'Request an executive brief' as a mailto link and states that governed autonomy includes named decision rights, visible escalation paths, and accountable human approval.",
+      "limitation": "This public-content observation does not test mail-client availability, form/task completion, responsive behavior, assistive-technology output, conversion, or user understanding."
+    },
+    {
+      "id": "AURE-EVD-2026-0007",
+      "locator": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "publisher": "W3C Web Accessibility Initiative",
+      "source_type": "technical standard quick reference",
+      "accessed_on": "2026-08-27",
+      "evidence_tier": "standard",
+      "classification": "public",
+      "observation": "WCAG 2.2 provides success criteria and techniques that must be assessed in the context of the complete web experience.",
+      "limitation": "The reference does not establish accessibility conformance or usability of the landing page."
+    }
+  ],
+  "claims": [
+    {
+      "id": "AURE-CLM-2026-0006",
+      "statement": "On 2026-08-27, the public ARM landing page displayed a visible, specifically labeled 'Request an executive brief' mailto call to action.",
+      "evidence_ids": ["AURE-EVD-2026-0006"],
+      "state": "supported",
+      "confidence": "moderate",
+      "confidence_reason": "The public content directly displays the label and link type, but this review did not activate the link or evaluate delivery through an email client.",
+      "owner": "ARM public-content maintainer role",
+      "correction_status": "not_requested"
+    },
+    {
+      "id": "AURE-CLM-2026-0007",
+      "statement": "The public ARM landing page enables every visitor to complete the executive-brief request accessibly and without reliance on a configured email application.",
+      "evidence_ids": ["AURE-EVD-2026-0006", "AURE-EVD-2026-0007"],
+      "state": "not_assessable",
+      "confidence": "low",
+      "confidence_reason": "The visible page establishes only a mailto call to action; no manual task, email-client, assistive-technology, or representative-user test is included.",
+      "owner": "ARM public-content maintainer role",
+      "correction_status": "not_requested"
+    },
+    {
+      "id": "AURE-CLM-2026-0008",
+      "statement": "The public ARM landing page frames governed autonomy as automated assistance with named decision rights, visible escalation paths, and accountable human approval.",
+      "evidence_ids": ["AURE-EVD-2026-0006"],
+      "state": "supported",
+      "confidence": "moderate",
+      "confidence_reason": "The phrasing appears directly in the reviewed public content, but the review does not inspect or validate any protected operational implementation.",
+      "owner": "ARM public-content maintainer role",
+      "correction_status": "not_requested"
+    }
+  ],
+  "handoff": {
+    "next_action": "If the executive-brief request path is material, run the manual accessibility guide against the public landing-page journey using keyboard, screen reader, zoom/reflow, and a safe non-submitting contact-path test before making a task-success or accessibility statement.",
+    "owner": "ARM public-content maintainer role",
+    "monitor": "Re-review this record after a material landing-page or call-to-action change, a reported barrier, or a source correction.",
+    "pause_condition": "Pause use of the reviewed UX wording if the call-to-action label or destination changes, the mailto route becomes unavailable, or the narrow visible-content finding is presented as task-completion or accessibility proof.",
+    "rollback_or_containment": "Withdraw or correct any overbroad public wording, retain this review record, and publish a versioned correction if a material source error is found.",
+    "next_review_on": "2026-11-27"
+  }
+}

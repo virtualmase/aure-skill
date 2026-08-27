@@ -56,20 +56,24 @@ def main() -> int:
         "CHANGELOG.md",
         "docs/AURE-CHG-2026-0001.md",
         "docs/AURE-CHG-2026-0002.md",
+        "docs/AURE-CHG-2026-0003.md",
         "references/automated-accessibility-check-scope.md",
+        "references/manual-accessibility-testing-guide.md",
         "announcements/linkedin-and-x-template.md",
         "scripts/check_accessibility.py",
         "examples/accessibility-check-pass.html",
         "examples/aure-public-static-check-2026-08-27.json",
         "examples/custom-ux-claim-review.json",
+        "examples/landing-page-ux-claim-review.json",
         "skill/templates/public-claim-review.md",
+        "skill/templates/manual-accessibility-test-record.md",
         "skill/templates/skill-change-record.md",
         "skill/references/live-market-research-2026-08-27.md",
     ):
         if not (ROOT / required_path).is_file():
             errors.append(f"required file missing: {required_path}")
 
-    for example_name in ("valid-public-claim-review.json", "custom-ux-claim-review.json"):
+    for example_name in ("valid-public-claim-review.json", "custom-ux-claim-review.json", "landing-page-ux-claim-review.json"):
         try:
             example = json.loads((ROOT / "examples" / example_name).read_text(encoding="utf-8"))
             errors.extend(f"{example_name}: {error}" for error in validate_claim_review(example))
@@ -100,7 +104,7 @@ def main() -> int:
             print(f"- {error}", file=sys.stderr)
         return 1
 
-    print("AURE Skill repository validation passed: one catalogued skill, two validated claim-review examples, one clean static fixture, and one scoped live static-check record.")
+    print("AURE Skill repository validation passed: one catalogued skill, three validated claim-review examples, one clean static fixture, one scoped live static-check record, and the manual-testing materials.")
     return 0
 
 
