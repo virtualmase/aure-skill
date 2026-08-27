@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "review_id": "AURE-REV-2026-0004",
+  "property": "Autonomous Resource Management technical-reference landing page",
+  "scope": "public_claim_review",
+  "reviewed_at": "2026-08-27",
+  "reviewer_role": "AURE maintainer role; public-surface review only",
+  "sources": [
+    {
+      "id": "AURE-EVD-2026-0008",
+      "locator": "https://autonomousresourcemanagement.com/",
+      "publisher": "Autonomous Resource Management",
+      "source_type": "public technical-reference landing page",
+      "accessed_on": "2026-08-27",
+      "evidence_tier": "direct_observation",
+      "classification": "public",
+      "observation": "The page describes itself as a non-commercial, citation-backed technical reference; it presents practical-application links as distinct commercial properties and states that a link indicates a relevant next step rather than validation of outcomes or guaranteed fit.",
+      "limitation": "This is an owned public page. The observation does not independently verify the cited sources, linked third-party services, the accessibility of the page, reader comprehension, or any commercial outcome."
+    }
+  ],
+  "claims": [
+    {
+      "id": "AURE-CLM-2026-0009",
+      "statement": "On 2026-08-27, the ARM technical-reference landing page visibly disclosed that its practical-application links point to distinct commercial properties and are not presented as validation of outcomes or guaranteed fit.",
+      "evidence_ids": ["AURE-EVD-2026-0008"],
+      "state": "supported",
+      "confidence": "moderate",
+      "confidence_reason": "The disclosure appears directly in the reviewed public page, but this review does not inspect link destinations, reader interpretation, or commercial relationships beyond the page wording.",
+      "owner": "ARM technical-reference maintainer role",
+      "correction_status": "not_requested"
+    },
+    {
+      "id": "AURE-CLM-2026-0010",
+      "statement": "The ARM technical-reference landing page independently validates the outcomes, suitability, or performance of every linked commercial property.",
+      "evidence_ids": ["AURE-EVD-2026-0008"],
+      "state": "contradicted_or_risk",
+      "confidence": "moderate",
+      "confidence_reason": "The reviewed disclosure expressly limits linked properties to relevant next steps and rejects the implication of outcome validation or guaranteed fit, while this remains an owned-surface review.",
+      "owner": "ARM technical-reference maintainer role",
+      "correction_status": "not_requested"
+    },
+    {
+      "id": "AURE-CLM-2026-0011",
+      "statement": "Every reader understands the distinction between the non-commercial technical reference and the linked commercial properties before following a practical-application link.",
+      "evidence_ids": ["AURE-EVD-2026-0008"],
+      "state": "not_assessable",
+      "confidence": "low",
+      "confidence_reason": "The visible disclosure supports only the presence of a boundary statement; no representative-user comprehension or accessibility test is included.",
+      "owner": "ARM technical-reference maintainer role",
+      "correction_status": "not_requested"
+    }
+  ],
+  "handoff": {
+    "next_action": "Use the manual accessibility guide to test whether readers can identify the non-commercial reference boundary and linked-property disclosure through keyboard and screen-reader navigation before making a comprehension or accessibility statement.",
+    "owner": "ARM technical-reference maintainer role",
+    "monitor": "Re-review after a material change to the practical-application section, disclosure wording, linked properties, or a reported reader-comprehension concern.",
+    "pause_condition": "Pause use of these findings if a disclosure or link destination changes, a limitation is removed, or the visible-content record is used to imply independent validation or user comprehension.",
+    "rollback_or_containment": "Withdraw or correct overbroad public wording, preserve this review record, and publish a versioned correction through the AURE Skill repository if a material source error is found.",
+    "next_review_on": "2026-11-27"
+  }
+}

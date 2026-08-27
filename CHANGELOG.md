@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.0 — 2026-08-27
+
+This release makes manual accessibility test records machine-checkable and adds unit tests for the validator’s critical boundaries.
+
+| Added or changed | Purpose |
+|---|---|
+| `validate_manual_accessibility_record.py` | Validates stable test/task/finding identifiers, public data classification, required environment/task evidence, release-boundary fields, and sensitive-data exclusions. |
+| Fail-closed decision rule | Rejects a `release` decision while a task is blocked/has a concern or a material finding remains open. |
+| Unit-test suite | Six standard-library tests cover valid records, sensitive fields, blocked tasks, unresolved findings, duplicate task IDs, and non-HTTPS targets. |
+| Manual-record fixture | Provides a safe, reproducible valid example for local validation. |
+| Third target URL review | Adds `AURE-REV-2026-0004` for the public ARM technical-reference landing page, preserving visible disclosures and leaving reader comprehension unassessable. |
+| AURE Skill 0.3.0 announcements | Adds exact, review-ready LinkedIn and X drafts for the existing 0.3.0 release; no social post is sent. |
+| `AURE-CHG-2026-0004` | Records the changed validator surface, test plan, monitor, pause condition, containment, and rollback route. |
+
+This release does **not** score accessibility, certify WCAG conformance, evaluate a real user journey, validate linked organizations, or turn a record-validation pass into release authority. A named human owner remains responsible for any consequential decision.
+
 ## 0.3.0 — 2026-08-27
 
 This release adds a practical manual-accessibility testing layer to the AURE Skill.

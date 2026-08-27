@@ -56,10 +56,12 @@ Validate structured reviews before release:
 
 ```bash
 python3 scripts/validate_claim_review.py examples/valid-public-claim-review.json
+python3 scripts/validate_manual_accessibility_record.py examples/valid-manual-accessibility-test-record.json
+python3 -m unittest discover -s tests -v
 python3 scripts/check_accessibility.py https://example.org/ --json-out accessibility-report.json
 ```
 
-Run the structured-claim validator and, where relevant, the bounded static accessibility checker locally. Then conduct and preserve a scoped manual review before making any accessibility statement. Complete human review of wording, sources, permissions, accessibility implications, and public-risk boundaries. For a material change to this skill, start from `templates/skill-change-record.md` and preserve a versioned change record.
+Run the structured-claim validator and, where relevant, the bounded static accessibility checker locally. Validate each completed structured manual test record with `scripts/validate_manual_accessibility_record.py`; the validator rejects a release decision while a task is blocked/has a concern or a material finding remains open. Run its standard-library unit suite before changing the validation rules. Then conduct and preserve a scoped manual review before making any accessibility statement. Complete human review of wording, sources, permissions, accessibility implications, and public-risk boundaries. For a material change to this skill, start from `templates/skill-change-record.md` and preserve a versioned change record.
 
 Deliver a claims matrix, source log, experience observations, open questions, recommended next action, and named handoff role. Cite public sources directly. State what the review does not establish.
 

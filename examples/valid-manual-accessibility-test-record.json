@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "test_id": "AURE-AT-2026-0001",
+  "property": "Synthetic AURE public-page fixture",
+  "target": "https://example.org/aure-accessibility-fixture",
+  "version_or_commit": "example-v1",
+  "tested_on": "2026-08-27",
+  "reviewer_role": "Accessibility reviewer role",
+  "scope": "Keyboard-only claim-to-source journey on a synthetic public fixture.",
+  "exclusions": "No protected routes, personal data, real submission, third-party widget, or production system is included.",
+  "data_boundary": "Synthetic public test content only.",
+  "classification": "public",
+  "environments": [
+    {
+      "device_os": "Desktop Linux",
+      "browser": "Chromium current",
+      "assistive_technology": "Not used in this keyboard-only record",
+      "viewport_or_zoom": "1280 by 800 at 100 percent zoom",
+      "input_method": "Keyboard"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "AURE-TSK-2026-0001",
+      "task": "Identify a public claim and open its cited source using keyboard navigation.",
+      "steps": "Reload the fixture, use Tab to reach the claim, activate the named source link, and return to the fixture.",
+      "result": "completed",
+      "evidence": "The fixture path was completed with visible keyboard focus and a meaningful source-link label.",
+      "limitation_or_follow_up": "The fixture does not assess screen-reader announcements, contrast, responsive layout, or a production service."
+    }
+  ],
+  "findings": [],
+  "release_boundary": {
+    "retest_environment_or_date": "Not applicable; no finding was recorded in this bounded synthetic fixture.",
+    "retest_result": "No re-test required for the synthetic fixture.",
+    "remaining_limitation": "This record covers only one keyboard-only synthetic path.",
+    "pause_condition": "Pause any broad accessibility claim if later manual or automated testing identifies a material barrier.",
+    "decision_owner": "AURE maintainer role",
+    "decision": "defer"
+  }
+}

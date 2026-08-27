@@ -9,6 +9,7 @@ from pathlib import Path
 
 from check_accessibility import inspect as inspect_accessibility
 from validate_claim_review import validate_claim_review
+from validate_manual_accessibility_record import validate_manual_accessibility_record
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -57,14 +58,20 @@ def main() -> int:
         "docs/AURE-CHG-2026-0001.md",
         "docs/AURE-CHG-2026-0002.md",
         "docs/AURE-CHG-2026-0003.md",
+        "docs/AURE-CHG-2026-0004.md",
         "references/automated-accessibility-check-scope.md",
         "references/manual-accessibility-testing-guide.md",
         "announcements/linkedin-and-x-template.md",
+        "announcements/aure-skill-0.3.0-linkedin-and-x.md",
         "scripts/check_accessibility.py",
+        "scripts/validate_manual_accessibility_record.py",
+        "tests/test_manual_accessibility_record.py",
         "examples/accessibility-check-pass.html",
         "examples/aure-public-static-check-2026-08-27.json",
         "examples/custom-ux-claim-review.json",
         "examples/landing-page-ux-claim-review.json",
+        "examples/technical-reference-ux-claim-review.json",
+        "examples/valid-manual-accessibility-test-record.json",
         "skill/templates/public-claim-review.md",
         "skill/templates/manual-accessibility-test-record.md",
         "skill/templates/skill-change-record.md",
@@ -73,7 +80,7 @@ def main() -> int:
         if not (ROOT / required_path).is_file():
             errors.append(f"required file missing: {required_path}")
 
-    for example_name in ("valid-public-claim-review.json", "custom-ux-claim-review.json", "landing-page-ux-claim-review.json"):
+    for example_name in ("valid-public-claim-review.json", "custom-ux-claim-review.json", "landing-page-ux-claim-review.json", "technical-reference-ux-claim-review.json"):
         try:
             example = json.loads((ROOT / "examples" / example_name).read_text(encoding="utf-8"))
             errors.extend(f"{example_name}: {error}" for error in validate_claim_review(example))
@@ -87,6 +94,12 @@ def main() -> int:
             errors.append(f"accessibility-check-pass.html produced {len(findings)} unexpected automated finding(s)")
     except OSError as exc:
         errors.append(f"could not validate accessibility checker fixture: {exc}")
+
+    try:
+        manual_record = json.loads((ROOT / "examples" / "valid-manual-accessibility-test-record.json").read_text(encoding="utf-8"))
+        errors.extend(f"valid-manual-accessibility-test-record.json: {error}" for error in validate_manual_accessibility_record(manual_record))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"could not validate manual accessibility record example: {exc}")
 
     try:
         recorded_report = json.loads((ROOT / "examples" / "aure-public-static-check-2026-08-27.json").read_text(encoding="utf-8"))
@@ -104,7 +117,7 @@ def main() -> int:
             print(f"- {error}", file=sys.stderr)
         return 1
 
-    print("AURE Skill repository validation passed: one catalogued skill, three validated claim-review examples, one clean static fixture, one scoped live static-check record, and the manual-testing materials.")
+    print("AURE Skill repository validation passed: one catalogued skill, four validated claim-review examples, one validated manual record, one clean static fixture, one scoped live static-check record, and unit-tested manual-checklist validation.")
     return 0
 
 
