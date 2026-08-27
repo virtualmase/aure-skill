@@ -1,6 +1,6 @@
 ---
 name: aure-claim-research
-description: Establish a source-bounded, reviewable evidence base for AI-autonomy and AI-capability claims. Use for claim audits, public evidence reviews, AI-system transparency checks, source verification, correction pathways, and decision preparation where observations, evidence, confidence, permissions, and approval boundaries must remain distinct.
+description: Establish a source-bounded, reviewable evidence base for AI-autonomy and AI-capability claims. Use for claim audits, public evidence reviews, AI-system transparency checks, WCAG 2.2-oriented static accessibility checks, source verification, correction pathways, and decision preparation where observations, evidence, confidence, permissions, and approval boundaries must remain distinct.
 ---
 
 # AURE Claim Research
@@ -19,8 +19,9 @@ Record the property, reader, target claim, intended decision, jurisdiction or se
 2. **Observe.** Capture the exact public statement or reproducible behavior, source locator, publisher or owner, access date, relevant excerpt or observation, and scope limitation. Use `templates/public-claim-review.md`.
 3. **Classify.** Apply one state to each claim: `supported`, `partially_supported`, `not_assessable`, `contradicted_or_risk`, or `needs_owner_review`. A state applies only to the cited evidence and date—not to the broader organization, market, or future behavior.
 4. **Review the experience.** For a public AI interface, assess whether a reader can identify the claim, find the source near the claim, understand the system’s limit, discover the next responsible action, and submit a correction. Review keyboard access, semantic headings, focus behavior, plain language, contrast, error/recovery paths, and narrow-screen use where the artifact is interactive.
-5. **Decide.** Produce a bounded next action: correct public wording, request evidence, route to an accountable reviewer, test a reversible interface change, retain a documented limit, or stop. The skill may draft; it may not publish, deploy, contact a third party, or alter a record without explicit approval.
-6. **Close and re-check.** Record confidence, open questions, correction status, owner, next review date, monitor, pause condition, and rollback or containment route. Preserve prior review versions rather than rewriting history.
+5. **Run bounded automated checks.** Run `scripts/check_accessibility.py` against one permitted public HTTPS URL or local HTML file. Record its report as static issue-finding evidence only. It checks a limited set of detectable signals, including document language and title, image text alternatives, form and interactive names, iframe titles, duplicate IDs, selected focus-order risks, and selected viewport/timing signals.
+6. **Decide.** Produce a bounded next action: correct public wording, request evidence, route to an accountable reviewer, test a reversible interface change, retain a documented limit, or stop. The skill may draft; it may not publish, deploy, contact a third party, or alter a record without explicit approval.
+7. **Close and re-check.** Record confidence, open questions, correction status, owner, next review date, monitor, pause condition, and rollback or containment route. Preserve prior review versions rather than rewriting history.
 
 ## Evidence Requirements
 
@@ -44,7 +45,7 @@ Use `high`, `moderate`, or `low` confidence with a short reason. Confidence desc
 
 Make evidence easy to verify in the context in which it is used. Place a meaningful source label near the claim it supports; a generic “source” link or hidden footer is not enough. Do not present generated step-by-step reasoning as a faithful account of model computation. Use neutral language about AI operation and pair a clear, visible limitation with a specific user action, such as “inspect the cited source” or “request a correction.” [1]
 
-Treat accessibility as a design and verification responsibility. Apply the relevant WCAG 2.2 success criteria to the actual interface; an automated scan or a design review does not itself establish conformance. [2]
+Treat accessibility as a design and verification responsibility. Apply the relevant WCAG 2.2 success criteria to the actual interface; an automated scan or a design review does not itself establish conformance. The bundled static checker is a repeatable first pass, not a conformance engine: it cannot reliably evaluate keyboard behavior, screen-reader output, dynamic updates, contrast, zoom/reflow, target size, motion, time limits, error recovery, or representative user task success. Review those manually before making any accessibility assertion. [2]
 
 Treat trust as a reader journey. A review should let a reader move from claim → source → limitation → correction or next accountable action without guessing who owns the decision. Test this journey with real target users before asserting that it works well.
 
@@ -54,9 +55,10 @@ Validate structured reviews before release:
 
 ```bash
 python3 scripts/validate_claim_review.py examples/valid-public-claim-review.json
+python3 scripts/check_accessibility.py https://example.org/ --json-out accessibility-report.json
 ```
 
-Run the validator locally, then conduct human review of wording, sources, permissions, accessibility implications, and public-risk boundaries. For a material change to this skill, start from `templates/skill-change-record.md` and preserve a versioned change record.
+Run the structured-claim validator and, where relevant, the bounded static accessibility checker locally. Then conduct human review of wording, sources, permissions, accessibility implications, and public-risk boundaries. For a material change to this skill, start from `templates/skill-change-record.md` and preserve a versioned change record.
 
 Deliver a claims matrix, source log, experience observations, open questions, recommended next action, and named handoff role. Cite public sources directly. State what the review does not establish.
 

@@ -1,0 +1,20 @@
+{
+  "tool": "AURE accessibility checker",
+  "version": "0.2.0",
+  "target": "https://aure.autonomousresourcemanagement.com/",
+  "checked_on": "2026-08-27",
+  "automatic_scope": "Static HTML checks only; not WCAG conformance certification.",
+  "manual_checks_required": [
+    "keyboard interaction and focus visibility",
+    "screen-reader behavior and dynamic updates",
+    "color contrast, zoom/reflow, target size, motion, and time limits",
+    "interactive error recovery and task completion with representative users"
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": 0
+  },
+  "findings": [],
+  "limitations": "This recorded report is a bounded static-check result for the retrieved public HTML. It does not establish WCAG 2.2 conformance, accessibility quality, user comprehension, or task success."
+}

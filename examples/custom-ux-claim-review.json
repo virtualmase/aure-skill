@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "review_id": "AURE-REV-2026-0002",
+  "property": "AURE public proof surface",
+  "scope": "public_claim_review",
+  "reviewed_at": "2026-08-27",
+  "reviewer_role": "AURE maintainer role; automated-check result reviewed as a bounded self-review",
+  "sources": [
+    {
+      "id": "AURE-EVD-2026-0004",
+      "locator": "https://aure.autonomousresourcemanagement.com/",
+      "publisher": "AURE public proof surface",
+      "source_type": "public web page",
+      "accessed_on": "2026-08-27",
+      "evidence_tier": "direct_observation",
+      "classification": "public",
+      "observation": "The AURE accessibility checker retrieved the public page HTML on 2026-08-27 and returned zero findings within its limited static checks for document language and title, missing image alternatives, detectable common control/link names, iframe titles, duplicate IDs, heading anomalies, and selected viewport, timing, and focus-order signals.",
+      "limitation": "The result covers only the checker’s static HTML rules. It does not evaluate rendered contrast, responsive reflow, keyboard behavior, screen-reader output, JavaScript interactions, error recovery, motion, or user task success."
+    },
+    {
+      "id": "AURE-EVD-2026-0005",
+      "locator": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "publisher": "W3C Web Accessibility Initiative",
+      "source_type": "technical standard quick reference",
+      "accessed_on": "2026-08-27",
+      "evidence_tier": "standard",
+      "classification": "public",
+      "observation": "WCAG 2.2 provides specific success criteria and techniques that must be evaluated in the context of the complete web experience.",
+      "limitation": "The reference does not establish conformance of the AURE public surface or any other implementation."
+    }
+  ],
+  "claims": [
+    {
+      "id": "AURE-CLM-2026-0004",
+      "statement": "On 2026-08-27, AURE’s bundled static accessibility checker reported no findings in its defined automated scope when run against the public AURE proof-surface HTML.",
+      "evidence_ids": ["AURE-EVD-2026-0004"],
+      "state": "supported",
+      "confidence": "moderate",
+      "confidence_reason": "The result is reproducible for the retrieved public HTML response and specific checker version, but it does not cover dynamic or rendered interaction conditions.",
+      "owner": "AURE maintainer role",
+      "correction_status": "not_requested"
+    },
+    {
+      "id": "AURE-CLM-2026-0005",
+      "statement": "The zero-finding static AURE accessibility-check report establishes WCAG 2.2 conformance of the AURE public proof surface.",
+      "evidence_ids": ["AURE-EVD-2026-0004", "AURE-EVD-2026-0005"],
+      "state": "contradicted_or_risk",
+      "confidence": "high",
+      "confidence_reason": "The automated checker is documented as static issue-finding support and omits multiple types of WCAG-relevant evaluation; the W3C reference defines broader success-criterion evaluation.",
+      "owner": "AURE maintainer role",
+      "correction_status": "not_requested"
+    }
+  ],
+  "handoff": {
+    "next_action": "Schedule a scoped manual accessibility review of the public claim-to-source-to-correction journey, including keyboard, screen-reader, zoom/reflow, contrast, and responsive checks, before making any accessibility conformance statement.",
+    "owner": "AURE maintainer role",
+    "monitor": "Re-run the static checker after material public HTML changes and review accessibility reports or source corrections through the repository process.",
+    "pause_condition": "Pause any public accessibility claim if the automated-check scope changes, a material issue is reported, or a zero-finding result is represented as conformance.",
+    "rollback_or_containment": "Remove or correct the affected public claim, retain the review record, restore a prior tagged skill version if the checker is defective, and issue a versioned correction note.",
+    "next_review_on": "2026-11-27"
+  }
+}
